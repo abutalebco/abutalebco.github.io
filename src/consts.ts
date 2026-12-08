@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Mohamed Abutaleb';
-export const SITE_DESCRIPTION = 'Computer science, statistics, and learning in public';
+export const SITE_DESCRIPTION = 'Notes on code, statistics, and learning in public';
 export const SITE_URL = process.env.SITE_URL || 'https://abutalebco.github.io';
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {

@@ -4,9 +4,9 @@ import { LINKS } from '@/consts';
 
 <footer>
   <span>
-    [↗]: {LINKS.map(({ label, href }, index) => (
-      <><a target='_blank' rel='me' href={href}>{label}</a>{index < LINKS.length - 1 ? ', ' : ''}</>
-    ))}
+    [↗]: {LINKS.map(({ label, href }) => (
+      <><a target='_blank' rel='me' href={href}>{label}</a>, </>
+    ))}<a target='_blank' href='/rss.xml'>RSS</a>
   </span>
 </footer>
 
