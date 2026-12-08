@@ -1,6 +1,6 @@
 # Mohamed Abutaleb
 
-My personal website: a short intro and a list of notes. Built with [Astro](https://astro.build), with a light/dark theme toggle.
+My personal website: a short intro and links. Built with [Astro](https://astro.build), with a light/dark theme toggle.
 
 Adapted from the [Twoism](https://github.com/esafev/twoism) template by Euan Muir (MIT).
 
@@ -26,17 +26,8 @@ npm run preview
 
 - **Name, description, URL, links:** `src/consts.ts`
 - **Intro:** `src/content/intro.mdx`
-- **Notes:** `src/content/notes/` (one `.md` or `.mdx` file per note)
-- **Portrait:** replace `public/portrait-light.webp`
+- **Portrait:** replace `public/portrait-light.webp` and `public/portrait-dark.webp`
 - **Colors and type:** `src/styles/global.css`
-
-## Add a note
-
-```sh
-npm run note:create "A new title" "A short description"
-```
-
-The note starts as a draft. It is visible in `npm run dev` but left out of the build and RSS feed. Set `published: true` when it's ready.
 
 ## Deploy to GitHub Pages
 

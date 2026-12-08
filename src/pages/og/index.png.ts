@@ -1,26 +1,13 @@
 import { readFile } from 'node:fs/promises';
-import type { APIRoute, GetStaticPaths } from 'astro';
+import type { APIRoute } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
 
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/consts';
-import { getNotes } from '@/lib/notes';
 
 const font = await readFile('public/fonts/IBMPlexMono-Regular.woff2');
 
-export const getStaticPaths = (async () => {
-  const notes = await getNotes();
-  return [
-    { params: { slug: 'index' }, props: { title: SITE_DESCRIPTION } },
-    { params: { slug: 'notes' }, props: { title: 'Notes' } },
-    ...notes.map((note) => ({
-      params: { slug: note.id },
-      props: { title: note.data.title },
-    })),
-  ];
-}) satisfies GetStaticPaths;
-
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async () => {
   const svg = await satori(
     {
       type: 'div',
@@ -38,7 +25,7 @@ export const GET: APIRoute = async ({ props }) => {
           fontFamily: 'IBM Plex Mono',
         },
         children: [
-          { type: 'div', props: { style: { fontSize: 64, lineHeight: 1.25 }, children: props.title } },
+          { type: 'div', props: { style: { fontSize: 64, lineHeight: 1.25 }, children: SITE_DESCRIPTION } },
           { type: 'div', props: { style: { fontSize: 28, color: '#526077' }, children: SITE_TITLE } },
         ],
       },
