@@ -1,6 +1,6 @@
 # Mohamed Abutaleb
 
-My personal website: a short intro and a list of notes. Built with [Astro](https://astro.build), in light mode only.
+My personal website: a short intro and a list of notes. Built with [Astro](https://astro.build), with a light/dark theme toggle.
 
 Adapted from the [Twoism](https://github.com/esafev/twoism) template by Euan Muir (MIT).
 

@@ -26,6 +26,10 @@
   --color-sky-gray: #526077;
   --color-sky-ink: #142033;
   --color-klein: #0a2675;
+  --color-klein-medium: #163488;
+  --color-klein-light: #1f3fa3;
+  --color-klein-gray: #9da6b7;
+  --color-klein-white: #ddd8cc;
 }
 
 :root {
@@ -47,8 +51,22 @@
   text-wrap-style: pretty;
 }
 
+:root[data-theme='dark'] {
+  --theme-bg: var(--color-klein);
+  --theme-text: var(--color-klein-white);
+  --theme-sub-text: var(--color-klein-gray);
+  --theme-link-underline: var(--theme-sub-text);
+  --theme-code-block: var(--color-klein-medium);
+
+  color-scheme: dark;
+}
+
 ::selection {
   background-color: var(--color-sky-medium);
+}
+
+:root[data-theme='dark'] ::selection {
+  background-color: var(--color-klein-light);
 }
 
 code::selection,

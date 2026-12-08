@@ -19,6 +19,20 @@ const { width = size.width, height = size.height } = Astro.props;
 ---
 
 <picture>
-  {dark && <source srcset={src(dark)} media='(prefers-color-scheme: dark)' />}
-  <img src={src(light)} {alt} {width} {height} {loading} decoding='async' />
+  <img class='light' src={src(light)} {alt} {width} {height} {loading} decoding='async' />
+  {dark && <img class='dark' src={src(dark)} {alt} {width} {height} {loading} decoding='async' />}
 </picture>
+
+<style>
+  .dark {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .dark {
+    display: block;
+  }
+</style>

@@ -4,6 +4,7 @@ export const SITE_URL = process.env.SITE_URL || 'https://abutalebco.github.io';
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {
   light: '/portrait-light.webp',
+  dark: '/portrait-dark.webp',
 };
 
 export const LINKS = [

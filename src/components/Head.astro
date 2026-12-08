@@ -16,8 +16,27 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <!-- Global Metadata -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#e6effb" />
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {}
+      const theme =
+        stored === 'light' || stored === 'dark'
+          ? stored
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+      root.dataset.theme = theme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', theme === 'dark' ? '#0a2675' : '#e6effb');
+    })();
+  </script>
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

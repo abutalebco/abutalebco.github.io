@@ -10,16 +10,98 @@ const { title } = Astro.props;
 ---
 
 <header>
-  {title ? (
-    <h1>
-      {title === SITE_TITLE && PORTRAIT ? <Portrait {...PORTRAIT} /> : <a href='/'>{title}</a>}
-    </h1>
-  ) : (
-    <a class='back' href='/'><span aria-hidden='true'>↩</span>Index</a>
-  )}
+  <div class='identity'>
+    {title ? (
+      <h1>
+        {title === SITE_TITLE && PORTRAIT ? <Portrait {...PORTRAIT} /> : <a href='/'>{title}</a>}
+      </h1>
+    ) : (
+      <a class='back' href='/'><span aria-hidden='true'>↩</span>Index</a>
+    )}
+  </div>
+
+  <button
+    class='theme-toggle'
+    type='button'
+    data-theme-toggle
+    aria-label='Dark mode'
+    aria-pressed='false'
+    title='Switch to dark mode'
+    hidden
+  >
+    <svg class='icon icon-moon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+      <path d='M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z'></path>
+    </svg>
+    <svg class='icon icon-sun' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+      <circle cx='12' cy='12' r='4'></circle>
+      <path d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'></path>
+    </svg>
+  </button>
 </header>
 
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (toggle) {
+    const isDark = () => root.dataset.theme === 'dark';
+
+    const setLabel = () => {
+      toggle.setAttribute('aria-pressed', String(isDark()));
+      toggle.title = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+
+    const applyTheme = (theme: 'light' | 'dark') => {
+      root.dataset.theme = theme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', theme === 'dark' ? '#0a2675' : '#e6effb');
+      setLabel();
+    };
+
+    const setTheme = (theme: 'light' | 'dark') => {
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {}
+      applyTheme(theme);
+    };
+
+    toggle.hidden = false;
+    setLabel();
+
+    toggle.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      const doc = document as Document & { startViewTransition?: (update: () => void) => void };
+
+      if (doc.startViewTransition) {
+        doc.startViewTransition(() => setTheme(next));
+      } else {
+        setTheme(next);
+      }
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {}
+      if (!stored) applyTheme(event.matches ? 'dark' : 'light');
+    });
+  }
+</script>
+
 <style>
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2ch;
+  }
+
+  .identity {
+    min-width: 0;
+  }
+
   h1 {
     font-size: 1em;
   }
@@ -43,5 +125,58 @@ const { title } = Astro.props;
   .back span {
     display: inline-block;
     margin-inline-end: 1ch;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 2.25em;
+    height: 2.25em;
+    padding: 0;
+
+    border: 0;
+    border-radius: 3px;
+
+    background: transparent;
+    color: var(--theme-sub-text);
+
+    cursor: pointer;
+    transition:
+      color 150ms,
+      background-color 150ms;
+
+    &:hover {
+      background-color: var(--theme-code-block);
+      color: var(--theme-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-text);
+      outline-offset: 3px;
+    }
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
+  }
+
+  .icon {
+    width: 1.2em;
+    height: 1.2em;
+  }
+
+  .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
   }
 </style>
